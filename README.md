@@ -68,16 +68,19 @@ Nos dois casos a versão web de celular é uma adaptação reduzida: menu escond
 
 ## 3. Prática: da web para o React Native
 
-Reconstruí a **tela de login** do site da academia Ritmo Brasil (ritmobrasil-treino.netlify.app), que desenvolvi para (PROGRAMAÇÃO PARA DISPOSITIVOS MÓVEIS). O componente está em `src/components/LoginForm.js`, recebe `titulo`, `subtitulo` e `onEntrar` por props, usa `StyleSheet` com Flexbox e tem três estados com `useState`: o e-mail, a senha e o botão que mostra ou oculta a senha. Como meu celular está quebrado, rodei o projeto no navegador com Expo Web. Não reconstruí o logo nem a linha amarela do topo, só o formulário. Antes do login, fiz como teste um componente `Navbar` (`src/components/Navbar.js`) para validar o ambiente.
+Como não tinha uma página web da academia pronta, criei uma agora, só para esta comparação: uma página de acesso do site da academia Ritmo Brasil, em HTML, CSS e JavaScript puros (`web/index.html`), com as telas Entrar, Criar conta e Recuperar senha. Depois reconstruí o login e o cadastro em React Native.
 
-**Versão web (original):**
+No app, o componente está em `src/components/LoginForm.js`, recebe `titulo`, `subtitulo` e `onEntrar` por props, usa `StyleSheet` com Flexbox e tem três estados com `useState`: o e-mail, a senha e o botão que mostra ou oculta a senha. Também há a tela **Criar conta** (nome, e-mail, senha e confirmar senha). Gerei o APK do projeto e as capturas abaixo são do app rodando em um celular Android. Antes do login, fiz como teste um componente `Navbar` (`src/components/Navbar.js`) para validar o ambiente.
 
-![Site da academia, topo](docs/comparacao/academia-web-topo.png)
-![Site da academia, parte de baixo](docs/comparacao/academia-web-baixo.png)
+**Versão web (página criada para a comparação):**
 
-**Versão React Native (Expo Web):**
+![Página web: tela de login](docs/comparacao/academia-web-login.png)
+![Página web: tela de criar conta](docs/comparacao/academia-web-criar-conta.png)
 
-![App rodando](docs/comparacao/academia-app.png)
+**Versão React Native (APK no Android):**
+
+![App no celular: tela de login](docs/comparacao/academia-app-login.png)
+![App no celular: tela de criar conta](docs/comparacao/academia-app-criar-conta.png)
 
 ### Diferenças que encontrei
 
@@ -87,7 +90,7 @@ Reconstruí a **tela de login** do site da academia Ritmo Brasil (ritmobrasil-tr
 4. **`flexDirection` padrão é `column`:** na web é `row`. Para o campo de senha ficar ao lado do botão "Mostrar", precisei declarar `flexDirection: 'row'`.
 5. **Estilos sem CSS e sem cascata:** vêm de `StyleSheet.create`, com objetos em camelCase (`backgroundColor`), números sem `px` e nada herdado do elemento pai. A cor do texto, por exemplo, tem que ser definida em cada `Text`.
 6. **Tipo de teclado:** no campo de e-mail usei `keyboardType="email-address"`, que no celular abre um teclado com `@`. Na web isso não existe no mesmo formato.
-7. **Rolagem e `SafeAreaView`:** a tela não rola sozinha, precisei envolver tudo em um `ScrollView`. E o `SafeAreaView` aparece riscado no VS Code porque está obsoleto (deprecated).
+7. **Rolagem e `SafeAreaView`:** a tela não rola sozinha, precisei envolver tudo em um `ScrollView`. No celular também aparecem a barra de status (hora, bateria) em cima e os botões de navegação do Android embaixo, e o conteúdo não pode ficar por baixo delas. O `SafeAreaView` aparece riscado no VS Code porque está obsoleto (deprecated).
 8. **Largura dos elementos:** na web um bloco ocupa a largura toda por padrão. No React Native, precisei de `flex: 1` para o `SafeAreaView` ocupar a tela.
 
 ## 4. Conclusão
@@ -110,3 +113,8 @@ ANTHROPIC. Claude (Sonnet 5.5). Ferramenta de inteligência artificial generativ
 Data de uso: 14 out. 2026.
 Finalidade: orientação sobre a ordem de trabalho e o uso do Git; exemplos dos componentes Navbar e LoginForm; correção da largura da barra; texto-base das seções 1.2 a 1.5, da pesquisa de campo (seção 2), da lista de diferenças (seção 3) e da conclusão (seção 4).
 Arquivos impactados: src/components/Navbar.js, src/components/LoginForm.js, App.js, README.md
+
+ANTHROPIC. Claude (Claude Sonnet 5.5). Ferramenta de inteligência artificial generativa.
+Data de uso: 5 dez. 2026.
+Finalidade: orientação sobre a substituição dos prints do app por capturas do APK; código da página web criada para a comparação (web/index.html); atualização da seção 3 do README.
+Arquivos impactados: README.md, web/index.html, docs/comparacao/

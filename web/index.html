@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ritmo Brasil | Acesso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --escuro: #0a1f14;
+      --verde: #145a3a;
+      --limao: #d8f24a;
+      --creme: #f0efe4;
+      --bege: #e6e3d3;
+      --musgo: #4a5f55;
+      --erro: #c0392b;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --h: clamp(46px, 6.6vh, 56px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      font-family: 'Inter', system-ui, Arial, sans-serif;
+      background: var(--creme);
+      color: var(--escuro);
+      height: 100dvh;
+    }
+    .container { display: grid; grid-template-columns: 1.05fr .95fr; height: 100dvh; }
+
+    /* ---------- Painel da marca ---------- */
+    .marca {
+      position: relative; isolation: isolate; overflow: hidden;
+      background: linear-gradient(160deg, #07170e 0%, #0f4a30 65%, #145a3a 100%);
+      color: var(--creme);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 40px;
+    }
+    .marca::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+    }
+    .blob {
+      position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px);
+      transform: translate(calc(var(--px, 0) * var(--f) * 40px), calc(var(--py, 0) * var(--f) * 40px));
+      transition: transform .5s ease-out;
+    }
+    .b1 { --f: -1;  width: 360px; height: 360px; background: #1fa05f; opacity: .55; top: -90px; left: -90px; animation: flutuar 14s ease-in-out infinite; }
+    .b2 { --f: 1.5; width: 300px; height: 300px; background: var(--limao); opacity: .25; bottom: -100px; right: -70px; animation: flutuar 18s ease-in-out infinite reverse; }
+    .b3 { --f: .8;  width: 230px; height: 230px; background: #0b8ad0; opacity: .3; top: 45%; right: 8%; animation: flutuar 16s ease-in-out infinite; }
+    @keyframes flutuar { 0%, 100% { translate: 0 0; } 50% { translate: 30px -40px; } }
+
+    .logo-wrap {
+      transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -14px));
+      transition: transform .4s ease-out;
+    }
+    .logo-wrap img {
+      display: block; width: clamp(100px, 19vh, 170px);
+      filter: drop-shadow(0 18px 30px rgba(0,0,0,.45));
+      animation: pairar 5s ease-in-out infinite, entrar 1s var(--ease) both;
+    }
+    @keyframes pairar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+    @keyframes entrar { from { opacity: 0; scale: .7; } to { opacity: 1; scale: 1; } }
+
+    .marca .sub { margin-top: 18px; letter-spacing: 12px; font-size: 13px; color: #b9c9bf; animation: subir .8s var(--ease) .25s both; }
+    .marca h1 {
+      font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-weight: 800;
+      font-size: clamp(36px, 7vh, 56px); letter-spacing: 4px; margin: 4px 0 18px;
+      animation: subir .8s var(--ease) .35s both;
+    }
+    .marca .frase { max-width: 340px; line-height: 1.55; color: var(--limao); font-size: 17px; animation: subir .8s var(--ease) .45s both; }
+    .pilulas { display: flex; gap: 10px; margin-top: 26px; animation: subir .8s var(--ease) .55s both; }
+    .pilulas span {
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 500;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(8px); transition: transform .25s var(--ease), background .25s;
+    }
+    .pilulas span:hover { transform: translateY(-3px); background: rgba(216,242,74,.18); }
+
+    /* ---------- Área dos formulários ---------- */
+    .area { position: relative; overflow: hidden; }
+    .area::before {
+      content: ''; position: absolute; width: 520px; height: 520px; border-radius: 50%;
+      right: -220px; top: -220px; background: radial-gradient(circle, rgba(216,242,74,.35), transparent 70%);
+      animation: flutuar 20s ease-in-out infinite;
+    }
+    .painel {
+      position: absolute; inset: 0; z-index: 1;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 clamp(24px, 11%, 100px);
+      opacity: 0; visibility: hidden; transform: translateX(60px) scale(.98);
+      transition: transform .6s var(--ease), opacity .4s ease, visibility 0s .6s;
+    }
+    .painel[data-pos="antes"] { transform: translateX(-60px) scale(.98); }
+    .painel.ativo {
+      opacity: 1; visibility: visible; transform: none;
+      transition: transform .6s var(--ease) .1s, opacity .5s ease .1s, visibility 0s;
+    }
+    .painel.ativo > * { animation: subir .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms + 150ms); }
+    @keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+    h2 {
+      font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-weight: 800;
+      font-size: clamp(32px, 6vh, 46px); line-height: 1.05;
+    }
+    .sub-form { color: var(--musgo); font-size: 14px; margin: 6px 0 clamp(14px, 2.6vh, 24px); }
+
+    /* Campos com label flutuante */
+    .campo { position: relative; margin-bottom: clamp(10px, 1.8vh, 16px); }
+    .campo input {
+      width: 100%; height: var(--h); padding: 14px 22px 0; font: inherit; font-size: 15px;
+      border: 2px solid transparent; border-radius: 999px; background: var(--bege); outline: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .campo.tem-ver input { padding-right: 84px; }
+    .campo label {
+      position: absolute; left: 24px; top: 50%; translate: 0 -50%; pointer-events: none;
+      font-size: 14px; color: var(--musgo); transition: all .25s var(--ease);
+    }
+    .campo input:focus + label,
+    .campo input:not(:placeholder-shown) + label {
+      top: 9px; translate: 0 0; font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--verde);
+    }
+    .campo input:focus { background: #fff; border-color: var(--verde); box-shadow: 0 0 0 4px rgba(20,90,58,.14); }
+    .campo.erro input { border-color: var(--erro); animation: tremer .4s; }
+    @keyframes tremer { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
+
+    .ver {
+      position: absolute; right: 14px; top: 50%; translate: 0 -50%; background: none; border: 0;
+      font: inherit; font-size: 12px; font-weight: 700; color: var(--verde); cursor: pointer;
+      padding: 8px 10px; border-radius: 12px; transition: background .2s;
+    }
+    .ver:hover { background: rgba(20,90,58,.1); }
+
+    .forca { display: flex; gap: 6px; margin: -4px 10px clamp(10px, 1.8vh, 16px); }
+    .forca span { flex: 1; height: 4px; border-radius: 4px; background: var(--bege); transition: background .3s; }
+    .forca[data-n="1"] span:nth-child(-n+1) { background: #e74c3c; }
+    .forca[data-n="2"] span:nth-child(-n+2) { background: #f39c12; }
+    .forca[data-n="3"] span:nth-child(-n+3) { background: #9acd32; }
+    .forca[data-n="4"] span:nth-child(-n+4) { background: #2ecc71; }
+
+    /* Botões */
+    .btn {
+      position: relative; overflow: hidden; width: 100%; height: var(--h);
+      border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+      transition: transform .25s var(--ease), box-shadow .25s, background .25s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn.principal { background: var(--limao); color: var(--escuro); box-shadow: 0 10px 22px -10px rgba(150,180,10,.9); }
+    .btn.principal:hover { transform: translateY(-2px); box-shadow: 0 16px 28px -12px rgba(150,180,10,1); }
+    .btn.principal::after {
+      content: ''; position: absolute; inset: 0; transform: translateX(-120%); transition: transform .8s var(--ease);
+      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.6) 50%, transparent 70%);
+    }
+    .btn.principal:hover::after { transform: translateX(120%); }
+    .btn.secundario { background: var(--bege); color: var(--escuro); }
+    .btn.secundario:hover { background: #dbd7c2; transform: translateY(-2px); }
+    .btn.carregando { color: transparent; pointer-events: none; }
+    .btn.carregando::before {
+      content: ''; position: absolute; inset: 0; margin: auto; width: 20px; height: 20px;
+      border: 3px solid rgba(10,31,20,.25); border-top-color: var(--escuro); border-radius: 50%;
+      animation: girar .7s linear infinite;
+    }
+    @keyframes girar { to { rotate: 360deg; } }
+
+    .link {
+      align-self: center; background: none; border: 0; font: inherit; font-size: 14px; color: var(--musgo);
+      cursor: pointer; padding: 4px 8px; margin: clamp(8px, 1.6vh, 14px) 0; position: relative;
+    }
+    .link::after {
+      content: ''; position: absolute; left: 8px; right: 8px; bottom: 0; height: 1px; background: currentColor;
+      transform: scaleX(0); transition: transform .3s var(--ease);
+    }
+    .link:hover::after { transform: scaleX(1); }
+    .link:hover { color: var(--verde); }
+
+    .ou { display: flex; align-items: center; gap: 14px; color: var(--musgo); font-size: 13px; margin: 6px 0 clamp(8px, 1.6vh, 14px); }
+    .ou::before, .ou::after { content: ''; flex: 1; height: 1px; background: rgba(74,95,85,.3); }
+
+    .btn:focus-visible, .link:focus-visible, .ver:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
+
+    /* Aviso (toast) */
+    .toast {
+      position: fixed; right: 24px; bottom: 24px; z-index: 10; max-width: 320px;
+      background: var(--escuro); color: var(--creme); padding: 14px 20px; border-radius: 16px;
+      border-left: 5px solid var(--limao); font-size: 14px; box-shadow: 0 18px 40px -12px rgba(0,0,0,.5);
+      opacity: 0; translate: 0 20px; pointer-events: none; transition: opacity .4s var(--ease), translate .4s var(--ease);
+    }
+    .toast.mostra { opacity: 1; translate: 0 0; }
+    .toast.erro { border-left-color: #ff6b5a; background: #3a1410; }
+
+    @media (max-width: 860px) {
+      .container { grid-template-columns: 1fr; }
+      .marca { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="container">
+
+    <section class="marca" id="marca">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+      <div class="logo-wrap"><img src="logo.png" alt="Logo da Academia Ritmo Brasil"></div>
+      <p class="sub">ACADEMIA</p>
+      <h1>RITMO BRASIL</h1>
+    </section>
+
+    <section class="area">
+
+      <form class="painel ativo" id="login" novalidate>
+        <h2>Entrar</h2>
+        <p class="sub-form">Bem-vindo de volta</p>
+        <div class="campo">
+          <input id="email" type="email" placeholder=" " autocomplete="email">
+          <label for="email">E-mail</label>
+        </div>
+        <div class="campo tem-ver">
+          <input id="senha" type="password" placeholder=" " autocomplete="current-password">
+          <label for="senha">Senha</label>
+          <button type="button" class="ver" data-alvo="senha">Mostrar</button>
+        </div>
+        <button type="submit" class="btn principal">Entrar</button>
+        <button type="button" class="link" data-ir="recuperar">Esqueci a senha</button>
+        <p class="ou">ou</p>
+        <button type="button" class="btn secundario" data-ir="cadastro">Criar conta</button>
+      </form>
+
+      <form class="painel" id="cadastro" novalidate>
+        <h2>Criar conta</h2>
+        <p class="sub-form">Comece sua jornada</p>
+        <div class="campo">
+          <input id="nome" type="text" placeholder=" " autocomplete="name">
+          <label for="nome">Nome</label>
+        </div>
+        <div class="campo">
+          <input id="email2" type="email" placeholder=" " autocomplete="email">
+          <label for="email2">E-mail</label>
+        </div>
+        <div class="campo tem-ver">
+          <input id="senha2" type="password" placeholder=" " autocomplete="new-password">
+          <label for="senha2">Senha (mínimo 6 caracteres)</label>
+          <button type="button" class="ver" data-alvo="senha2">Mostrar</button>
+        </div>
+        <div class="forca" id="forca" data-n="0"><span></span><span></span><span></span><span></span></div>
+        <div class="campo tem-ver">
+          <input id="senha3" type="password" placeholder=" " autocomplete="new-password">
+          <label for="senha3">Confirmar senha</label>
+          <button type="button" class="ver" data-alvo="senha3">Mostrar</button>
+        </div>
+        <button type="submit" class="btn principal">Cadastrar</button>
+        <p class="ou">ou</p>
+        <button type="button" class="btn secundario" data-ir="login">Já tenho conta</button>
+      </form>
+
+      <form class="painel" id="recuperar" novalidate>
+        <h2>Recuperar senha</h2>
+        <p class="sub-form">Enviaremos um link para o seu e-mail</p>
+        <div class="campo">
+          <input id="email3" type="email" placeholder=" " autocomplete="email">
+          <label for="email3">E-mail</label>
+        </div>
+        <button type="submit" class="btn principal">Enviar link</button>
+        <p class="ou">ou</p>
+        <button type="button" class="btn secundario" data-ir="login">Voltar para entrar</button>
+      </form>
+
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const paineis = Array.from(document.querySelectorAll('.painel'));
+    const ordem = paineis.map(function (p) { return p.id; });
+    const toast = document.getElementById('toast');
+    let tempoToast;
+
+    function avisar(msg, tipo) {
+      toast.textContent = msg;
+      toast.className = 'toast mostra' + (tipo === 'erro' ? ' erro' : '');
+      clearTimeout(tempoToast);
+      tempoToast = setTimeout(function () { toast.classList.remove('mostra'); }, 3200);
+    }
+
+    function ir(destino) {
+      const i = ordem.indexOf(destino);
+      if (i < 0) return;
+      paineis.forEach(function (p, idx) {
+        p.classList.toggle('ativo', idx === i);
+        p.dataset.pos = idx < i ? 'antes' : 'depois';
+        if (idx === i) {
+          Array.from(p.children).forEach(function (el, n) { el.style.setProperty('--i', n); });
+          const primeiro = p.querySelector('input');
+          setTimeout(function () { if (primeiro) primeiro.focus({ preventScroll: true }); }, 500);
+        }
+      });
+      try { history.replaceState(null, '', '#' + destino); } catch (e) {}
+    }
+
+    document.querySelectorAll('[data-ir]').forEach(function (b) {
+      b.addEventListener('click', function () { ir(b.dataset.ir); });
+    });
+
+    // Mostrar / ocultar senha
+    document.querySelectorAll('.ver').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const campo = document.getElementById(b.dataset.alvo);
+        const oculto = campo.type === 'password';
+        campo.type = oculto ? 'text' : 'password';
+        b.textContent = oculto ? 'Ocultar' : 'Mostrar';
+      });
+    });
+
+    // Validação
+    const emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); };
+    function marcar(input, ok) { input.parentElement.classList.toggle('erro', !ok); return ok; }
+    document.querySelectorAll('.campo input').forEach(function (i) {
+      i.addEventListener('input', function () { i.parentElement.classList.remove('erro'); });
+    });
+
+    function enviar(form, msg, depois) {
+      const btn = form.querySelector('.btn.principal');
+      btn.classList.add('carregando');
+      setTimeout(function () {
+        btn.classList.remove('carregando');
+        avisar(msg);
+        if (depois) depois();
+      }, 1000);
+    }
+
+    document.getElementById('login').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const a = marcar(document.getElementById('email'), emailOk(document.getElementById('email').value));
+      const b = marcar(document.getElementById('senha'), document.getElementById('senha').value.length > 0);
+      if (!(a && b)) return avisar('Confira o e-mail e a senha.', 'erro');
+      enviar(this, 'Login realizado (simulação).');
+    });
+
+    document.getElementById('cadastro').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nome = document.getElementById('nome'), em = document.getElementById('email2');
+      const s1 = document.getElementById('senha2'), s2 = document.getElementById('senha3');
+      const ok = [
+        marcar(nome, nome.value.trim().length >= 2),
+        marcar(em, emailOk(em.value)),
+        marcar(s1, s1.value.length >= 6),
+        marcar(s2, s2.value === s1.value && s2.value.length > 0)
+      ].every(Boolean);
+      if (!ok) return avisar('Preencha tudo corretamente. A senha precisa de 6+ caracteres.', 'erro');
+      enviar(this, 'Conta criada (simulação).', function () { setTimeout(function () { ir('login'); }, 900); });
+    });
+
+    document.getElementById('recuperar').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const em = document.getElementById('email3');
+      if (!marcar(em, emailOk(em.value))) return avisar('Digite um e-mail válido.', 'erro');
+      enviar(this, 'Link enviado (simulação).');
+    });
+
+    // Força da senha
+    document.getElementById('senha2').addEventListener('input', function () {
+      const s = this.value;
+      let n = 0;
+      if (s.length >= 6) n++;
+      if (s.length >= 10) n++;
+      if (/[A-Z]/.test(s) && /[a-z]/.test(s)) n++;
+      if (/\d/.test(s) && /[^A-Za-z0-9]/.test(s)) n++;
+      document.getElementById('forca').dataset.n = s ? Math.max(n, 1) : 0;
+    });
+
+    // Efeito de profundidade no painel da marca
+    const marca = document.getElementById('marca');
+    marca.addEventListener('pointermove', function (e) {
+      const r = marca.getBoundingClientRect();
+      marca.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      marca.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+
+    // Abre direto numa tela pelo endereço (ex.: index.html#cadastro)
+    ir(ordem.indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'login');
+  </script>
+</body>
+</html>
